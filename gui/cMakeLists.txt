@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.16)
+
+find_package(Qt6 REQUIRED COMPONENTS
+    Core
+    Gui
+    Widgets
+    Charts
+)
+
+qt_standard_project_setup()
+
+qt_add_executable(expense_gui
+    main.cpp
+    mainwindow.cpp
+    dashboardpage.cpp
+    expensespage.cpp
+    addexpensepage.cpp
+    summarypage.cpp
+)
+
+target_include_directories(expense_gui
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_SOURCE_DIR}/include
+)
+
+target_link_libraries(expense_gui
+    PRIVATE
+        expense_core
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+        Qt6::Charts
+)
+
+if(WIN32)
+    set_target_properties(expense_gui PROPERTIES WIN32_EXECUTABLE TRUE)
+endif()
+
+install(TARGETS expense_gui
+    RUNTIME DESTINATION bin
+)
